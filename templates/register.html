@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Register · {{ hospital }}{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <section class="card auth-card">
+    <div class="logo">✨</div>
+    <h1>Create your account</h1>
+    <p class="muted">{{ hospital }} appointment booking</p>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label>I am a</label>
+        <div class="seg">
+          <input type="radio" id="roleUser" name="role" value="user" checked>
+          <label for="roleUser">Patient</label>
+          {% if admin_enabled %}
+          <input type="radio" id="roleAdmin" name="role" value="admin">
+          <label for="roleAdmin">Hospital staff</label>
+          {% endif %}
+        </div>
+      </div>
+
+      <div id="patientFields">
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="full_name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <small class="muted">3-60 characters. An email address works too</small>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+        <small class="muted">At least 8 characters</small>
+      </div>
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+      </div>
+      <div class="field" id="adminCodeField" hidden>
+        <label for="adminCode">Staff code</label>
+        <input id="adminCode" name="admin_code" type="password" autocomplete="off">
+        <small class="muted">Ask the hospital IT team for the private staff code</small>
+      </div>
+
+      <div id="formMsg" class="alert" hidden></div>
+      <button class="btn btn-primary btn-block" type="submit">Register</button>
+    </form>
+
+    <p class="switch">Already registered? <a href="/login">Log in</a></p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

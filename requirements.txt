@@ -1,0 +1,6 @@
+flask>=3.0
+PyJWT>=2.8
+python-dotenv
+pymysql
+cryptography
+gunicorn

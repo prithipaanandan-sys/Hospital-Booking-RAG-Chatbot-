@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Log in · {{ hospital }}{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <section class="card auth-card">
+    <div class="logo">🏥</div>
+    <h1>{{ hospital }}</h1>
+    <p class="muted">Log in to book your appointment</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div id="formMsg" class="alert" hidden></div>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+
+    <p class="switch">New patient? <a href="/register">Create an account</a></p>
+    <p class="emergency-note">Emergency? Call <strong>{{ emergency_number }}</strong>. Do not wait for an appointment.</p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Book appointment · {{ hospital }}{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div class="brand">🏥 {{ hospital }}</div>
+  <div class="spacer"></div>
+  <span class="chip">{{ user.full_name }}</span>
+  <button class="btn btn-ghost" data-logout>Log out</button>
+</header>
+
+<main class="chat-shell" id="chatRoot" data-emergency="{{ emergency_number }}"
+      data-name="{{ user.full_name }}" data-hospital="{{ hospital }}">
+  <div id="messages" class="messages" aria-live="polite"></div>
+  <form id="chatForm" class="composer">
+    <input id="question" placeholder="Type here, or use the buttons above…" autocomplete="off" maxlength="300" required>
+    <button class="btn btn-primary" type="submit" id="sendBtn">Send</button>
+  </form>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chat.js') }}"></script>{% endblock %}
